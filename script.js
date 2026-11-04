@@ -33,6 +33,50 @@ document.addEventListener('DOMContentLoaded', function () {
     burger.addEventListener('click', () => menu.classList.toggle('open'));
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
   })();
+
+  
+(function(){
+  const el = document.getElementById('typedText');
+  if(!el) return;
+
+  const words = [
+    'Software Engineering Undergraduate',
+    'Frontend Developer',
+    'Full-Stack Developer',
+    'Web Developer'
+  ];
+
+  let w = 0;        
+  let c = 0;        
+  let deleting = false;
+
+  function type(){
+    const word = words[w];
+
+    if(!deleting){
+      c++;
+      el.textContent = word.slice(0, c);
+      if(c === word.length){
+        deleting = true;
+        return setTimeout(type, 1500);   
+      }
+      return setTimeout(type, 80);
+    }
+
+    c--;
+    el.textContent = word.slice(0, c);
+    if(c === 0){
+      deleting = false;
+      w = (w + 1) % words.length;
+      return setTimeout(type, 400);
+    }
+    setTimeout(type, 40);
+  }
+
+  type();
+})();
+
+            
   
   var toggleButtons = document.querySelectorAll('.toggle-btn');
   var projectCards = document.querySelectorAll('.project-card');
