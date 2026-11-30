@@ -41,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const words = [
     'Software Engineering Undergraduate',
+    'Web Developer',
     'Frontend Developer',
     'Full-Stack Developer',
     'Web Developer'
